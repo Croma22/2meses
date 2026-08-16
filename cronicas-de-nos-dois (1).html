@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As Crônicas de Nós Dois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leather: #3c2416;
+    --leather-dark: #201107;
+    --leather-light: #5c3a20;
+    --parchment: #ecdcb2;
+    --parchment-2: #e2cd9a;
+    --parchment-edge: #b99a5e;
+    --wine: #7a1f2b;
+    --wine-deep: #501118;
+    --gold: #c9a227;
+    --gold-light: #ecce7e;
+    --ink: #2e2013;
+    --ink-soft: #4a3a24;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+    background: var(--leather-dark);
+  }
+
+  h1,h2,h3,.display{ font-family:'Cinzel', serif; }
+
+  .stage{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 36px 16px;
+    background:
+      radial-gradient(ellipse at 30% 10%, rgba(201,162,39,0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(122,31,43,0.12), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 4px),
+      linear-gradient(160deg, #241407 0%, #150c04 100%);
+  }
+
+  /* ---------- BOOK ---------- */
+  .book{
+    position:relative;
+    z-index:1;
+    width: 640px;
+    max-width: 94vw;
+    height: 740px;
+    max-height: 88vh;
+  }
+
+  /* ---- COVER (leather bound) ---- */
+  .cover{
+    position:absolute; inset:0;
+    border-radius: 4px;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.05), transparent 45%),
+      linear-gradient(135deg, var(--leather-light) 0%, var(--leather) 55%, var(--leather-dark) 100%);
+    box-shadow:
+      0 30px 70px rgba(0,0,0,0.65),
+      inset 0 0 0 10px rgba(201,162,39,0.12),
+      inset 0 0 60px rgba(0,0,0,0.5);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 44px 34px;
+    text-align:center;
+    transition: opacity .8s ease, transform .8s ease, visibility .8s;
+  }
+  .cover.hidden{ opacity:0; transform: scale(.94) rotateX(6deg); visibility:hidden; pointer-events:none; }
+
+  .cover::before, .cover::after{
+    content:'';
+    position:absolute; inset:16px;
+    border: 1.5px solid rgba(201,162,39,0.35);
+    border-radius:2px;
+    pointer-events:none;
+  }
+  .cover::after{ inset:22px; border-width:1px; border-color: rgba(201,162,39,0.18); }
+
+  .corner{
+    position:absolute; width:52px; height:52px; opacity:.55;
+  }
+  .corner svg{ width:100%; height:100%; }
+  .corner.tl{ top:14px; left:14px; }
+  .corner.tr{ top:14px; right:14px; transform: scaleX(-1); }
+  .corner.bl{ bottom:14px; left:14px; transform: scaleY(-1); }
+  .corner.br{ bottom:14px; right:14px; transform: scale(-1,-1); }
+
+  .cover .eyebrow{
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity:.85;
+    font-family:'Cinzel', serif;
+  }
+  .cover h1{
+    color: var(--gold-light);
+    font-size: 38px;
+    font-weight:700;
+    line-height:1.25;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.5), 0 0 22px rgba(201,162,39,0.25);
+    letter-spacing: 1px;
+  }
+  .cover .sub{
+    color: var(--parchment);
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: .5px;
+    margin-bottom: 30px;
+    opacity:.85;
+  }
+
+  .thread{
+    display:flex; align-items:center; gap:10px;
+    width: 100%; max-width: 360px;
+    margin-bottom: 8px;
+  }
+  .thread .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(201,162,39,0.7);
+    flex-shrink:0;
+  }
+  .thread .line{
+    flex:1; height:1px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 11px);
+    opacity:.7;
+  }
+  .thread-labels{
+    display:flex; justify-content:space-between; width:100%; max-width:360px;
+    font-size:10px; letter-spacing:2px; text-transform:uppercase; color: rgba(236,220,178,0.5);
+    margin-bottom:34px;
+    font-family:'Cinzel', serif;
+  }
+
+  /* wax seal */
+  .seal-wrap{ position:relative; width:104px; height:104px; margin-bottom: 22px; }
+  .seal{
+    width:100%; height:100%; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #a5303f, var(--wine) 55%, var(--wine-deep) 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.5), inset 0 -6px 10px rgba(0,0,0,0.35), inset 0 4px 8px rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    border:none;
+    position:relative;
+    transition: transform .3s ease;
+  }
+  .seal:hover{ transform: scale(1.04); }
+  .seal:focus-visible{ outline:2px solid var(--gold-light); outline-offset:4px; }
+  .seal .emblem{
+    font-family:'Cinzel Decorative', serif;
+    color: var(--gold-light);
+    font-size: 34px;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+  }
+  .seal.cracked{ animation: crack .5s ease forwards; }
+  @keyframes crack{
+    0%{ transform: scale(1); }
+    40%{ transform: scale(1.12) rotate(-3deg); }
+    100%{ transform: scale(1.3) rotate(2deg); opacity:0; }
+  }
+  .seal-hint{
+    font-size: 11px; color: rgba(236,220,178,0.55); letter-spacing:1.5px; text-transform:uppercase;
+    font-family:'Cinzel', serif;
+  }
+
+  /* ---- PAGES (parchment) ---- */
+  .pages{
+    position:absolute; inset:0;
+    opacity:0; visibility:hidden;
+    transition: opacity .6s ease .15s, visibility .6s;
+  }
+  .pages.visible{ opacity:1; visibility:visible; }
+
+  .page-frame{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:4px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    overflow:hidden;
+    border: 8px solid var(--leather);
+    background: var(--leather);
+  }
+
+  .leaf{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(90,58,32,0.35) 100%),
+      linear-gradient(90deg, rgba(90,58,32,0.14), transparent 6%),
+      var(--parchment);
+    padding: 44px 44px 26px;
+    display:flex; flex-direction:column;
+    transform-origin: left center;
+    backface-visibility:hidden;
+  }
+  .leaf .frame-border{
+    position:absolute; inset:10px;
+    border: 1.5px solid rgba(122,31,43,0.35);
+    pointer-events:none;
+  }
+  .leaf .frame-border::after{
+    content:'';
+    position:absolute; inset:5px;
+    border: 1px solid rgba(201,162,39,0.35);
+  }
+
+  .leaf.flip-next{ animation: flipNext .6s ease forwards; }
+  .leaf.flip-prev{ animation: flipPrev .6s ease forwards; }
+  @keyframes flipNext{
+    0%{ transform: rotateY(0deg); filter:brightness(1); }
+    45%{ transform: rotateY(-92deg); filter:brightness(.8); }
+    46%{ transform: rotateY(88deg); filter:brightness(.8); }
+    100%{ transform: rotateY(0deg); filter:brightness(1); }
+  }
+  @keyframes flipPrev{
+    0%{ transform: rotateY(0deg); filter:brightness(1); }
+    45%{ transform: rotateY(92deg); filter:brightness(.8); }
+    46%{ transform: rotateY(-88deg); filter:brightness(.8); }
+    100%{ transform: rotateY(0deg); filter:brightness(1); }
+  }
+
+  .page-num{
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 10px;
+    font-family:'Cinzel', serif;
+    position:relative; z-index:2;
+  }
+  .page-title{
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 18px;
+    letter-spacing: .5px;
+    position:relative; z-index:2;
+  }
+  .page-title::after{
+    content:'';
+    display:block;
+    width:64px; height:2px;
+    background: var(--gold);
+    margin-top:12px;
+  }
+
+  .page-body{
+    flex:1;
+    overflow-y:auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    padding-right: 8px;
+    position:relative; z-index:2;
+  }
+  .page-body p{ margin:0 0 14px; }
+
+  .dropcap{
+    float:left;
+    font-family:'Cinzel Decorative', serif;
+    font-size: 52px;
+    line-height: 0.8;
+    color: var(--wine);
+    padding: 6px 8px 0 0;
+    font-weight:700;
+  }
+
+  .page-body::-webkit-scrollbar{ width:5px; }
+  .page-body::-webkit-scrollbar-thumb{ background: var(--parchment-edge); border-radius:4px; }
+
+  .page-footer{
+    display:flex; align-items:center; gap:10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    position:relative; z-index:2;
+  }
+  .page-footer .mini-line{
+    flex:1; height:1px;
+    background: repeating-linear-gradient(90deg, var(--parchment-edge) 0 5px, transparent 5px 9px);
+  }
+  .page-footer .mini-seal{ color: var(--wine); font-size:13px; }
+  .page-footer .km{
+    font-size:10.5px; letter-spacing:1.5px; color: var(--ink-soft); opacity:.6;
+    white-space:nowrap;
+    font-family:'Cinzel', serif;
+    text-transform:uppercase;
+  }
+
+  /* bookmark ribbon tab */
+  .ribbon{
+    position:absolute; top:-2px; right:36px;
+    width:26px; height:64px;
+    background: linear-gradient(180deg, var(--wine), var(--wine-deep));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    z-index:3;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding-top: 8px;
+  }
+  .ribbon span{
+    color: var(--gold-light);
+    font-family:'Cinzel', serif;
+    font-size: 13px;
+    font-weight:700;
+  }
+
+  /* nav controls */
+  .controls{
+    position:absolute; left:0; right:0; bottom:-58px;
+    display:flex; align-items:center; justify-content:center; gap:22px;
+  }
+  .nav-btn{
+    width:42px; height:42px; border-radius:50%;
+    border: 1.5px solid rgba(201,162,39,0.55);
+    background: linear-gradient(160deg, var(--leather-light), var(--leather-dark));
+    color: var(--gold-light);
+    font-size: 18px;
+    font-family:'Cinzel', serif;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .nav-btn:hover:not(:disabled){ transform: translateY(-1px); box-shadow:0 4px 12px rgba(201,162,39,0.25); }
+  .nav-btn:disabled{ opacity:.25; cursor:default; }
+  .nav-btn:focus-visible{ outline:2px solid var(--gold-light); outline-offset:2px; }
+
+  .indicator{
+    color: rgba(236,220,178,0.75);
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    font-family:'Cinzel', serif;
+    text-transform: uppercase;
+    min-width: 130px;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .leaf.flip-next, .leaf.flip-prev, .seal.cracked{ animation: none !important; }
+    .cover, .pages{ transition:none !important; }
+  }
+
+  @media (max-width: 480px){
+    .book{ height: 660px; }
+    .leaf{ padding: 34px 26px 20px; }
+    .cover{ padding: 34px 20px; }
+    .cover h1{ font-size:29px; }
+    .page-title{ font-size:22px; }
+    .page-body{ font-size:16.5px; }
+    .dropcap{ font-size:42px; }
+    .controls{ bottom:-52px; }
+    .ribbon{ right:22px; width:22px; height:52px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="book" id="book">
+
+    <div class="cover" id="cover">
+      <div class="corner tl"><svg viewBox="0 0 60 60"><path d="M4 4 C 4 30, 30 4, 56 4 M4 4 C 30 4, 4 30, 4 56" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="4" cy="4" r="3" fill="#c9a227"/></svg></div>
+      <div class="corner tr"><svg viewBox="0 0 60 60"><path d="M4 4 C 4 30, 30 4, 56 4 M4 4 C 30 4, 4 30, 4 56" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="4" cy="4" r="3" fill="#c9a227"/></svg></div>
+      <div class="corner bl"><svg viewBox="0 0 60 60"><path d="M4 4 C 4 30, 30 4, 56 4 M4 4 C 30 4, 4 30, 4 56" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="4" cy="4" r="3" fill="#c9a227"/></svg></div>
+      <div class="corner br"><svg viewBox="0 0 60 60"><path d="M4 4 C 4 30, 30 4, 56 4 M4 4 C 30 4, 4 30, 4 56" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="4" cy="4" r="3" fill="#c9a227"/></svg></div>
+
+      <div class="eyebrow">Um manuscrito de amor</div>
+      <h1>As Crônicas<br>de Nós Dois</h1>
+      <div class="sub">escrito pelo seu branquinho, de olhos azuis</div>
+
+      <div class="thread"><span class="dot"></span><span class="line"></span><span class="dot"></span></div>
+      <div class="thread-labels"><span>Portugal</span><span>Brasil · 7.500 km</span></div>
+
+      <div class="seal-wrap">
+        <button class="seal" id="sealBtn" aria-label="Quebrar o lacre e abrir o livro">
+          <span class="emblem">B&amp;M</span>
+        </button>
+      </div>
+      <div class="seal-hint">quebre o lacre</div>
+    </div>
+
+    <div class="pages" id="pages">
+      <div class="page-frame">
+        <div class="ribbon"><span id="ribbonNum">1</span></div>
+        <div class="leaf" id="leaf">
+          <div class="frame-border"></div>
+          <div class="page-num" id="pageNum">Pergaminho I</div>
+          <h2 class="page-title" id="pageTitle"></h2>
+          <div class="page-body" id="pageBody"></div>
+          <div class="page-footer">
+            <span class="mini-line"></span>
+            <span class="mini-seal">✦</span>
+            <span class="km">7.500 km de distância</span>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn" aria-label="Pergaminho anterior">‹</button>
+        <div class="indicator" id="indicator">Pergaminho 1 de 8</div>
+        <button class="nav-btn" id="nextBtn" aria-label="Próximo pergaminho">›</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const ROMAN = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+
+  const PAGES = [
+    {
+      title: "Minha Lindinha",
+      body: [
+        "Existem palavras que eu nunca aprendi a dizer direito, mas quando penso em você elas vêm fáceis, como se sempre tivessem sido só suas.",
+        "Meu amor, você é o motivo de eu sorrir sozinho olhando pro celular, o motivo de eu contar as horas até você acordar.",
+        "Não existe distância que apague o que eu sinto — só existe mais um dia pra te amar de longe até poder te amar de perto."
+      ]
+    },
+    {
+      title: "Olhos Que Atravessam o Oceano",
+      body: [
+        "Você me chama de olhos azuis, mas são os seus olhos escuros que eu não consigo tirar da cabeça.",
+        "Queria que você soubesse o quanto eles me hipnotizam, mesmo através de uma tela, mesmo a 7.500 quilômetros.",
+        "Um dia vou olhar pra eles de pertinho, sem oceano no meio, e vou te dizer ao vivo o que já digo todos os dias: você é linda de um jeito que nenhuma foto consegue explicar."
+      ]
+    },
+    {
+      title: "Saudade em Quilômetros",
+      body: [
+        "Saudade, pra mim, virou uma unidade de medida. Ela tem 7.500 quilômetros de tamanho e pesa mais nas noites em que eu só queria segurar sua mão.",
+        "Mas prefiro sentir saudade de você todos os dias a nunca ter te encontrado.",
+        "Cada quilômetro que separa a gente é também um quilômetro que eu já decidi atravessar, de coração, todas as manhãs."
+      ]
+    },
+    {
+      title: "Bom Dia, Meu Amor",
+      body: [
+        "Quando eu acordo, a primeira coisa que penso é em você, mesmo sabendo que do seu lado do mundo talvez você ainda esteja sonhando.",
+        "Queria poder te dar bom dia com um beijo, não com uma mensagem. Queria acordar do seu lado e ver seu rosto antes de qualquer outra coisa no mundo.",
+        "Até esse dia chegar, aceita esse bom dia escrito, cheio de tudo que eu sinto: você é o meu motivo de sorrir logo cedo."
+      ]
+    },
+    {
+      title: "Boa Noite, Minha Princesa",
+      body: [
+        "Enquanto meu dia está acabando o seu ainda dura — e ainda assim, a gente se encontra no meio, todos os dias, sem falhar.",
+        "Queria estar aí pra te dar boa noite de verdade, te dar um abraço bem forte e cheio de amor, um beijinho na testa, cobrir você, ficar vendo você dormir por alguns minutos antes de fechar os olhos também e por fim adormecer junto de você em meus braços.",
+        "Dorme tranquila, minha linda princesa. Onde quer que eu esteja, meu coração está bem aí do seu lado."
+      ]
+    },
+    {
+      title: "O Que Você Não Sabe",
+      body: [
+        "Você não sabe quantas vezes eu releio nossas conversas, reouço seus áudios só pra sentir que você está mais perto de mim.",
+        "Não sabe que eu guardo cada apelido, cada 'bom dia', cada risada sua, como quem guarda um tesouro precioso.",
+        "Não sabe o tamanho do que eu sinto — porque nem eu, às vezes, consigo colocar em palavras. Só sei que é grande o suficiente pra atravessar qualquer oceano ou qualquer tipo de desafio."
+      ]
+    },
+    {
+      title: "Dois Meses de Você",
+      body: [
+        "Dois meses parecem pouco pra quem olha de fora, mas pra mim foram dois meses de aprender a amar de um jeito que eu nunca tinha amado, para mim você é tão especial e importante que eu não sei do que seria de mim sem você, mudou completamente minha vida.",
+        "Ter te conhecido acabou por transformar meus pensamentos, você é a última pessoa que eu penso antes de dormir e a primeira ao acordar.",
+        "Se em dois meses eu já sinto tudo isso, fico feliz de imaginar o tamanho do que a gente ainda vai viver."
+      ]
+    },
+    {
+      title: "Para Sempre Meu",
+      body: [
+        "Não sei prometer o futuro, mas sei prometer isso: enquanto eu tiver voz, vou te chamar de minha princesinha. Enquanto eu tiver coração, ele vai bater mais forte por você. E enquanto eu tiver olhos eles irão olhar só para você.",
+        "Você é minha princesa, meu presente enviado por Deus, minha pessoa favorita nesse mundo inteiro, meu lugar seguro onde posso desabafar e falar de tudo que sinto.",
+        "Feliz dois meses, meu amor. Que venham muitos mais — de perto, de longe, do jeito que for, contanto que seja com você."
+      ],
+      signature: "Seu branquinho, para sempre. 🤍"
+    }
+  ];
+
+  const cover = document.getElementById('cover');
+  const pagesEl = document.getElementById('pages');
+  const sealBtn = document.getElementById('sealBtn');
+  const leaf = document.getElementById('leaf');
+  const pageNum = document.getElementById('pageNum');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageBody = document.getElementById('pageBody');
+  const indicator = document.getElementById('indicator');
+  const ribbonNum = document.getElementById('ribbonNum');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  let current = 0;
+  let animating = false;
+
+  function render(idx){
+    const p = PAGES[idx];
+    pageNum.textContent = `Pergaminho ${ROMAN[idx]}`;
+    pageTitle.textContent = p.title;
+    ribbonNum.textContent = idx + 1;
+
+    const paras = p.body.map((t, i) => {
+      if(i === 0){
+        const first = t.charAt(0);
+        const rest = t.slice(1);
+        return `<p><span class="dropcap">${first}</span>${rest}</p>`;
+      }
+      return `<p>${t}</p>`;
+    }).join('');
+
+    const sig = p.signature ? `<p style="font-family:'Cinzel Decorative', serif; font-size:20px; color:var(--wine); margin-top:12px;">${p.signature}</p>` : '';
+
+    pageBody.innerHTML = paras + sig;
+    indicator.textContent = `Pergaminho ${idx + 1} de ${PAGES.length}`;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === PAGES.length - 1;
+    pageBody.scrollTop = 0;
+  }
+
+  function goTo(idx, direction){
+    if(animating || idx < 0 || idx >= PAGES.length) return;
+    animating = true;
+    const cls = direction === 'next' ? 'flip-next' : 'flip-prev';
+    leaf.classList.add(cls);
+    window.setTimeout(() => { render(idx); }, 260);
+    window.setTimeout(() => {
+      leaf.classList.remove(cls);
+      animating = false;
+      current = idx;
+    }, 600);
+  }
+
+  sealBtn.addEventListener('click', () => {
+    sealBtn.classList.add('cracked');
+    window.setTimeout(() => {
+      cover.classList.add('hidden');
+      pagesEl.classList.add('visible');
+      render(current);
+    }, 350);
+  });
+
+  prevBtn.addEventListener('click', () => goTo(current - 1, 'prev'));
+  nextBtn.addEventListener('click', () => goTo(current + 1, 'next'));
+
+  document.addEventListener('keydown', (e) => {
+    if(!pagesEl.classList.contains('visible')) return;
+    if(e.key === 'ArrowRight') goTo(current + 1, 'next');
+    if(e.key === 'ArrowLeft') goTo(current - 1, 'prev');
+  });
+
+  render(0);
+</script>
+
+</body>
+</html>
